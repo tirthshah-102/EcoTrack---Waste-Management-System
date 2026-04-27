@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About Us | EcoTrack</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      color: #222;
+    }
+
+    .navbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #2d6a4f;
+      color: white;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-left { justify-content: flex-start; }
+    .nav-center { justify-content: center; }
+    .nav-right { justify-content: flex-end; }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      text-decoration: underline;
+    }
+
+    .search-bar input {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: none;
+      font-size: 0.95rem;
+      width: 100%;
+      max-width: 250px;
+    }
+
+    .login-btn {
+      padding: 6px 12px;
+      background: white;
+      color: #2d6a4f;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .about-section {
+      padding: 3rem 2rem;
+      background: #d8f3dc;
+      text-align: center;
+    }
+
+    .about-section h2 {
+      font-size: 2rem;
+      color: #1b4332;
+      margin-bottom: 1rem;
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto 2rem;
+    }
+
+    .team {
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .member-card {
+      background: white;
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 0 8px rgba(0,0,0,0.05);
+    }
+
+    .member-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+
+    .member-card h4 {
+      margin-bottom: 0.3rem;
+      color: #2d6a4f;
+    }
+
+    .member-card p {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .footer {
+      background: #2d6a4f;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        grid-template-columns: 1fr;
+        text-align: center;
+        row-gap: 0.5rem;
+      }
+
+      .nav-left, .nav-center, .nav-right {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="home.html" class="logo">EcoTrack</a>
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="submit.html" class="nav-link">Submit</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="pickup.html" class="nav-link">Pickup</a>
+      <a href="about.html" class="nav-link active">About</a>
+    </div>
+    <div class="nav-center search-bar">
+      <input type="text" placeholder="Search...">
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+  <!-- About Content -->
+  <section class="about-section">
+    <h2>About EcoTrack</h2>
+    <p>
+      EcoTrack is a smart waste management web application built for communities, municipalities, and students to take charge of their waste disposal habits. We aim to bring technology and environmental responsibility together by enabling users to track waste, request pickups, and monitor their contribution to a cleaner planet.
+    </p>
+    <p>
+      This project was created as part of a hackathon challenge to address real-life environmental issues through practical, tech-driven solutions.
+    </p>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team">
+    <div class="member-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Team Member 1">
+      <h4>Tirth Shah</h4>
+      <p>Frontend Developer</p>
+    </div>
+    <div class="member-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135789.png" alt="Team Member 2">
+      <h4>Jay Patel</h4>
+      <p>Backend Developer</p>
+    </div>
+    <div class="member-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" alt="Team Member 3">
+      <h4>Krisha Mehta</h4>
+      <p>UI/UX Designer</p>
+    </div>
+    <div class="member-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135823.png" alt="Team Member 4">
+      <h4>Ravi Desai</h4>
+      <p>Project Lead</p>
+    </div>
+    <div class="member-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png" alt="Team Member 5">
+      <h4>Neha Joshi</h4>
+      <p>Quality Analyst</p>
+    </div>
+    <div class="member-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3135/3135712.png" alt="Team Member 6">
+      <h4>Yash Singh</h4>
+      <p>Data Integration</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 EcoTrack. Designed to drive real change.</p>
+  </footer>
+
+</body>
+</html>

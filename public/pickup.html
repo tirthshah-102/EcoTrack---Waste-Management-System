@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Request Pickup | EcoTrack</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f8f9fa;
+      color: #222;
+    }
+
+    .navbar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #2d6a4f;
+      color: white;
+    }
+
+    .nav-left, .nav-center, .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-left { justify-content: flex-start; }
+    .nav-center { justify-content: center; }
+    .nav-right { justify-content: flex-end; }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      text-decoration: underline;
+    }
+
+    .search-bar input {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: none;
+      font-size: 0.95rem;
+      width: 100%;
+      max-width: 250px;
+    }
+
+    .login-btn {
+      padding: 6px 12px;
+      background: white;
+      color: #2d6a4f;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .pickup-section {
+      padding: 3rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #d8f3dc;
+    }
+
+    .pickup-form {
+      flex: 1 1 400px;
+      background: white;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.05);
+    }
+
+    .pickup-form h2 {
+      margin-bottom: 1.5rem;
+      color: #1b4332;
+    }
+
+    .pickup-form label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+      font-weight: 500;
+    }
+
+    .pickup-form input,
+    .pickup-form select,
+    .pickup-form textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .pickup-form button {
+      margin-top: 1.5rem;
+      padding: 10px 20px;
+      background: #1b4332;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .pickup-form button:hover {
+      background: #14532d;
+    }
+
+    .pickup-img {
+      flex: 1 1 350px;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .pickup-img img {
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .footer {
+      background: #2d6a4f;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        grid-template-columns: 1fr;
+        text-align: center;
+        row-gap: 0.5rem;
+      }
+
+      .nav-left, .nav-center, .nav-right {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .pickup-section {
+        flex-direction: column;
+      }
+
+      .pickup-img {
+        order: -1;
+        margin-bottom: 2rem;
+      }
+    }
+  </style>
+
+  <script>
+    function handlePickupSubmit(event) {
+      event.preventDefault();
+      const address = document.getElementById('address').value;
+      const date = document.getElementById('date').value;
+      const notes = document.getElementById('notes').value;
+
+      if (address && date && notes) {
+        alert("🚛 Pickup requested!\nAddress: " + address + "\nDate: " + date);
+        document.getElementById("pickup-form").reset();
+      } else {
+        alert("Please fill in all fields.");
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a href="home.html" class="logo">EcoTrack</a>
+      <a href="home.html" class="nav-link">Home</a>
+      <a href="submit.html" class="nav-link">Submit</a>
+      <a href="dashboard.html" class="nav-link">Dashboard</a>
+      <a href="pickup.html" class="nav-link active">Pickup</a>
+      <a href="about.html" class="nav-link">About</a>
+    </div>
+    <div class="nav-center search-bar">
+      <input type="text" placeholder="Search...">
+    </div>
+    <div class="nav-right">
+      <a href="login.html" class="login-btn">Login</a>
+    </div>
+  </header>
+
+  <!-- Pickup Request Form -->
+  <section class="pickup-section">
+    <div class="pickup-form">
+      <h2>Request Waste Pickup</h2>
+      <form id="pickup-form" onsubmit="handlePickupSubmit(event)">
+        <label for="address">Pickup Address:</label>
+        <input type="text" id="address" placeholder="Enter full address" required />
+
+        <label for="date">Preferred Date:</label>
+        <input type="date" id="date" required />
+
+        <label for="notes">Additional Notes:</label>
+        <textarea id="notes" rows="4" placeholder="Provide extra info like type of waste or timing" required></textarea>
+
+        <button type="submit">Request Pickup</button>
+      </form>
+    </div>
+
+    <div class="pickup-img">
+      <img src="https://cdn-icons-png.flaticon.com/512/10348/10348994.png" alt="Waste Management Concept Image" />
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 EcoTrack. Hassle-free waste pickups made simple.</p>
+  </footer>
+
+</body>
+</html>

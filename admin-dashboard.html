@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard - EcoTrack</title>
+    <style>
+        body { font-family: Arial; margin:20px; background:#f9f9f9; }
+        h1 { text-align:center; }
+        table { width:100%; border-collapse: collapse; margin-top:20px; }
+        th, td { border:1px solid #ccc; padding:10px; text-align:center; }
+        th { background:#28a745; color:white; }
+        button { padding:5px 10px; margin:2px; cursor:pointer; border:none; border-radius:4px; }
+        .picked { background:#ffc107; color:white; }
+        .completed { background:#17a2b8; color:white; }
+        .delete { background:#dc3545; color:white; }
+        #logout { float:right; padding:5px 10px; background:#343a40; color:white; border:none; border-radius:4px; cursor:pointer; }
+    </style>
+</head>
+<body>
+    <h1>Admin Dashboard</h1>
+    <button id="logout" onclick="logout()">Logout</button>
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Type of Waste</th>
+                <th>Description</th>
+                <th>Pickup Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="submissions"></tbody>
+    </table>
+
+    <script>
+        async function fetchSubmissions() {
+            const res = await fetch('/api/admin/submissions');
+            const submissions = await res.json();
+            const tbody = document.getElementById('submissions');
+            tbody.innerHTML = '';
+
+            submissions.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${s.user.name} (${s.user.email})</td>
+                    <td>${s.typeOfWaste}</td>
+                    <td>${s.description || '-'}</td>
+                    <td>${s.scheduledPickup ? new Date(s.scheduledPickup).toLocaleString() : '-'}</td>
+                    <td>${s.status}</td>
+                    <td>
+                        <button class="picked" onclick="updateStatus('${s._id}','picked')">Pick</button>
+                        <button class="completed" onclick="updateStatus('${s._id}','completed')">Complete</button>
+                        <button class="delete" onclick="deleteSubmission('${s._id}')">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        async function updateStatus(id, status) {
+            await fetch(`/api/admin/submissions/${id}/status`, {
+                method:'PUT',
+                headers:{ 'Content-Type':'application/json' },
+                body: JSON.stringify({ status })
+            });
+            fetchSubmissions();
+        }
+
+        async function deleteSubmission(id) {
+            await fetch(`/api/admin/submissions/${id}`, { method:'DELETE' });
+            fetchSubmissions();
+        }
+
+        async function logout() {
+            await fetch('/api/admin/logout', { method:'POST' });
+            window.location.href = 'admin-login.html';
+        }
+
+        fetchSubmissions();
+    </script>
+</body>
+</html>
